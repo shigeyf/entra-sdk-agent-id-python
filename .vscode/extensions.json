@@ -1,0 +1,19 @@
+{
+  "recommendations": [
+    "bierner.markdown-mermaid",
+    "charliermarsh.ruff",
+    "DavidAnson.vscode-markdownlint",
+    "esbenp.prettier-vscode",
+    "GitHub.vscode-github-actions",
+    "humao.rest-client",
+    "hediet.vscode-drawio",
+    "ms-azuretools.vscode-azureresourcegroups",
+    "ms-python.python",
+    "ms-python.pylance",
+    "ms-toolsai.jupyter",
+    "ms-toolsai.jupyter-keymap",
+    "ms-toolsai.jupyter-renderers",
+    "redhat.vscode-yaml",
+    "tamasfe.even-better-toml"
+  ]
+}

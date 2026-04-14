@@ -1,0 +1,61 @@
+{
+  "name": "Project Root",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+
+  "privileged": true,
+
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "installOhMyZsh": true,
+      "upgradePackages": true
+    },
+    "ghcr.io/devcontainers/features/git:1": {
+      "version": "os-provided"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers-extra/features/uv:1": {
+      "version": "latest"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      // "extensions" for this project are specified in here will be installed in Dev Container.
+      "extensions": [
+        "bierner.markdown-mermaid",
+        "charliermarsh.ruff",
+        "DavidAnson.vscode-markdownlint",
+        "esbenp.prettier-vscode",
+        "GitHub.vscode-github-actions",
+        "humao.rest-client",
+        "ms-python.python",
+        "ms-python.vscode-python-envs",
+        "ms-python.pylance",
+        "ms-toolsai.jupyter",
+        "ms-toolsai.jupyter-keymap",
+        "ms-toolsai.jupyter-renderers",
+        "redhat.vscode-yaml",
+        "tamasfe.even-better-toml"
+      ],
+      // "settings" for this project must be placed in infra/terraform/.vscode/settings.json.
+      // DevContainer automatically inherits the workspace settings.json.
+      "settings": {
+        "python-envs.terminal.autoActivationType": "shellStartup"
+      }
+    }
+  },
+
+  "mounts": [],
+
+  "postCreateCommand": "bash .devcontainer/scripts/setup-pip-wrapper.sh && uv venv --clear --prompt .venv && uv sync --extra dev",
+
+  "remoteUser": "vscode",
+  "remoteEnv": {}
+}

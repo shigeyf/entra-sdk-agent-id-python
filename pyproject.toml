@@ -1,0 +1,27 @@
+# pyproject.toml
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "entra-agent-id"
+version = "0.1.0"
+description = "Python TokenCredential (in-process) module for Microsoft Entra Agent ID (Autonomous App / Autonomous User / Interactive OBO)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Shige Fukushima" }]
+dependencies = [
+    "azure-core>=1.30.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "azure-identity>=1.15.0",
+    "pytest>=8.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/entra_agent_id"]
